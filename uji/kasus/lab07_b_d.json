@@ -1,0 +1,15 @@
+{
+  "soal": "lab/07/lab07_b_d.md",
+  "solusi": ["lab/07/lab07_b_d.py"],
+  "mode": "keluaran",
+  "catatan": "Soal tidak memberi contoh. Kasus ini ditulis dari spesifikasi. Format angka mengikuti solusi upstream: 2 angka di belakang koma, dan pendapatan per perjalanan sudah dipotong 20% untuk BenJek. Baris kosong terakhir di input untuk menutup prompt 'Tekan <enter>'.",
+  "kasus": [
+    {"input": ["DAFTAR Andi NORMAL", "DAFTAR Budi SPORT", "DAFTAR Andi SPORT",
+               "MULAI PERJALANAN Andi 12", "MULAI PERJALANAN Budi 20", "MULAI PERJALANAN Budi 5",
+               "MULAI PERJALANAN Citra 3", "CEK PENDAPATAN Andi", "CEK PENDAPATAN Citra",
+               "AKHIR BULAN", ""],
+     "output": "Andi berhasil mendaftar sebagai driver BenJek layanan NORMAL\nBudi berhasil mendaftar sebagai driver BenJek layanan SPORT\nAndi gagal mendaftar sebagai driver BenJek\nAndi melakukan perjalanan sejauh 12.00 dan mendapatkan pendapatan sebesar 9600.00\nBudi melakukan perjalanan sejauh 20.00 dan mendapatkan pendapatan sebesar 40000.00\nBudi tidak bisa melakukan perjalanan\nCitra tidak ada di dalam sistem\nAndi memiliki pendapatan sebesar Rp.9600.00\nCitra tidak ada di dalam sistem\nSudah akhir bulan! Pendapatan BenJek bulan ini adalah Rp.12400.00\nDaftar pendapatan pengemudi:\nAndi: Rp.9600.00\nBudi: Rp.40000.00"},
+    {"input": ["DAFTAR Dewi SPORT", "MULAI PERJALANAN Dewi 10", "AKHIR BULAN", ""],
+     "output": "Dewi berhasil mendaftar sebagai driver BenJek layanan SPORT\nDewi melakukan perjalanan sejauh 10.00 dan mendapatkan pendapatan sebesar 20000.00\nSudah akhir bulan! Pendapatan BenJek bulan ini adalah Rp.5000.00\nDaftar pendapatan pengemudi:\nDewi: Rp.20000.00"}
+  ]
+}

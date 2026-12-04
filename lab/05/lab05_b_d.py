@@ -61,24 +61,5 @@ def main():
     print("Skor akhir: {}".format(skor))
 
 
-def main_bonus():
-    '''
-    Program bonus
-    '''
-    print("\nSelamat datang di Mini Kuis DDP-1: Sistem Bilangan!")
-    # Meminta input soal
-    list_soal = input("Masukkan 4 soal: ").split()
-    skor = 0
-
-    for i, soal in enumerate(list_soal):
-        cetak_pertanyaan(i + 1, soal)
-        jawaban = int(input("Jawab: "))
-        if cek_jawaban(jawaban, soal):
-            skor += 25
-
-    print("Skor akhir: {}".format(skor))
-
-
 if __name__ == '__main__':
     main()
-    main_bonus()

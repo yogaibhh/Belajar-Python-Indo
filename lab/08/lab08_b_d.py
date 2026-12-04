@@ -119,6 +119,18 @@ class Manager:
         return nama in self.staffs
 
 
+def cari_nama(manajer, nama):
+    '''
+    Mencari nama staf yang sudah direkrut tanpa membedakan huruf besar
+    dan kecil (soal: "Nama case insensitive"). Mengembalikan nama seperti
+    saat direkrut, atau None jika belum direkrut.
+    '''
+    for nama_terdaftar in manajer.staffs:
+        if nama_terdaftar.lower() == nama.lower():
+            return nama_terdaftar
+    return None
+
+
 manajer = Manager()
 while True:
     perintah = input("Masukkan perintah yang ingin dilakukan:\n").split(';')
@@ -127,7 +139,7 @@ while True:
 
     nama_staf = perintah[1]
     if perintah[0] == 'REKRUT':
-        if manajer.is_staff_recruited(nama_staf):
+        if cari_nama(manajer, nama_staf) is not None:
             print("{} sudah direkrut sebelumnya\n".format(nama_staf))
         else:
             # Membuat instance sesuai dengan bidang staf
@@ -146,10 +158,10 @@ while True:
             print("{} direkrut\n".format(new_recruit.nama))
 
     if perintah[0] == 'KERJA':
-        the_staff = manajer.staffs[nama_staf]
+        the_staff = manajer.get_staff(cari_nama(manajer, nama_staf))
         lama = int(perintah[2])
         if the_staff.persentase() >= 100:
-            print(("{} sudah mencapai {}% progress\n"
+            print(("{} sudah mencapai {} % progress\n"
                    .format(the_staff.nama, int(the_staff.persentase()))))
         else:
             # Menambahkan jam kerja seorang staf
@@ -158,11 +170,11 @@ while True:
 
     if perintah[0] == 'LOG':
         # Mencetak log seorang staf
-        the_staff = manajer.staffs[nama_staf]
+        the_staff = manajer.get_staff(cari_nama(manajer, nama_staf))
         log = (">> {}\n"
                "Telah bekerja selama: {} jam\n"
                "Progress: {} persen\n"
-               "Gaji sementara: {} BenCoin\n"
+               "Gaji sementara: {} bencoin\n"
                .format(the_staff.nama,
                        the_staff.jam_kerja,
                        int(the_staff.persentase()),

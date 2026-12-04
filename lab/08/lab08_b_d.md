@@ -150,10 +150,10 @@ EXIT
 #### Contoh Output:
 
 ```
-Yudhistira Khairunnisa direcruit
-Nabila Wisesa direcruit
-Asel Ridwan direcruit
-Ahmad Tegar direcruit
+Yudhistira Khairunnisa direkrut
+Nabila Wisesa direkrut
+Asel Ridwan direkrut
+Ahmad Tegar direkrut
 Asel Ridwan sudah direkrut sebelumnya
 Yudhistira Khairunnisa bekerja selama 6 jam
 Nabila Wisesa bekerja selama 6 jam
@@ -161,24 +161,24 @@ Nabila Wisesa bekerja selama 6 jam
 Ahmad Tegar bekerja selama 4 jam
 Asel Ridwan bekerja selama 5 jam
 Nabila Wisesa bekerja selama 2 jam
-NN - YE - AHAhmad Tegar bekerja selama 6 jam
+Ahmad Tegar bekerja selama 6 jam
 Yudhistira Khairunnisa sudah mencapai 120 % progress
 >> Yudhistira Khairunnisa
 Telah bekerja selama: 6 jam
 Progress: 120 persen
-Gaji Sementara: 9000 bencoin
+Gaji sementara: 9000 bencoin
 >> Nabila Wisesa
 Telah bekerja selama: 14 jam
 Progress: 14 persen
-Gaji Sementara: 784000 bencoin
+Gaji sementara: 784000 bencoin
 >> Asel Ridwan
 Telah bekerja selama: 5 jam
 Progress: 20 persen
-Gaji Sementara: 40000 bencoin
+Gaji sementara: 40000 bencoin
 >> Ahmad Tegar
 Telah bekerja selama: 10 jam
 Progress: 200 persen
-Gaji Sementara: 15000 bencoin
+Gaji sementara: 15000 bencoin
 ```
 
 Penjelasan:

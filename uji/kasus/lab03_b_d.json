@@ -1,0 +1,33 @@
+{
+  "soal": "lab/03/lab03_b_d.md",
+  "solusi": [
+    "lab/03/lab03_b_d.py"
+  ],
+  "mode": "transkrip",
+  "kasus": [
+    {
+      "input": [
+        "1 plf"
+      ],
+      "output": "Masukkan operasi: 1 plf\nKalimat aslinya adalah: oke"
+    },
+    {
+      "input": [
+        "12 mwg nuem ppb"
+      ],
+      "output": "Masukkan operasi: 12 mwg nuem ppb\nKalimat aslinya adalah: aku bisa ddp"
+    },
+    {
+      "input": [
+        "24 kclhybg kyfyqgquy dyqgjimk kcpsnyiyl qsyrs iczyleeyyl"
+      ],
+      "output": "Masukkan operasi: 24 kclhybg kyfyqgquy dyqgjimk kcpsnyiyl qsyrs iczyleeyyl\nKalimat aslinya adalah: menjadi mahasiswa fasilkom merupakan suatu kebanggaan"
+    },
+    {
+      "input": [
+        "15 sse tphn etphn atbdc hfjtton"
+      ],
+      "output": "Masukkan operasi: 15 sse tphn etphn atbdc hfjtton\nKalimat aslinya adalah: ddp easy peasy lemon squeezy"
+    }
+  ]
+}

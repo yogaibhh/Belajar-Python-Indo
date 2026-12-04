@@ -1,4 +1,90 @@
-# [WIP] TarungLab: Dasar-Dasar Pemrograman 1
+# Belajar Python Indonesia
+
+Latihan dasar pemrograman Python berbahasa Indonesia, dengan **penguji otomatis**
+supaya bisa berlatih mandiri dan tahu jawabanmu benar tanpa harus membuka solusi.
+
+## Asal repositori ini
+
+Repositori ini adalah fork dari
+[laymonage/TarungLabDDP1](https://github.com/laymonage/TarungLabDDP1), kumpulan
+materi tutorial, soal, dan solusi Lab Dasar-Dasar Pemrograman 1 (Fasilkom UI 2017).
+Semua materi tutorial, soal, dan solusi berasal dari penyusun upstream dan tetap
+berlisensi [MIT](LICENSE). README asli ada di bagian bawah halaman ini.
+
+## Yang ditambahkan dan diubah di fork ini
+
+- **Penguji otomatis** (`uji/penguji.py`). Program dijalankan dengan masukan dari
+  contoh soal, lalu keluarannya dibandingkan baris per baris. Ada tiga mode:
+  `transkrip` (sama persis dengan tampilan terminal di soal), `keluaran`
+  (prompt dan pesan pembuka diabaikan), dan `himpunan` (urutan isi set bebas).
+- **Kasus uji untuk 9 soal** di `uji/kasus/`. Sebagian diambil dari contoh di
+  soal, sebagian ditulis dari spesifikasi karena soalnya tidak memberi contoh.
+- **Folder `latihan/`** untuk jawabanmu sendiri, terpisah dari solusi upstream.
+- **CI GitHub Actions** (`.github/workflows/uji.yml`) yang memastikan semua
+  solusi upstream lolos kasus uji di Python 3.10, 3.12, dan 3.13, lalu menguji
+  latihan yang sudah dikerjakan.
+- **Perbaikan solusi upstream** yang ternyata tidak sesuai soal saat diuji:
+  - `lab07_b_d.py`: program berhenti dengan `KeyError` kalau nama driver belum
+    terdaftar (soal minta pesan "tidak ada di dalam sistem"); pendapatan BenJek
+    bertambah dari tarif lama saat perjalanan ditolak; kata "layanan" hilang dari
+    pesan pendaftaran; baris menu menempel; `register()` memakai variabel global
+    `service`, bukan parameternya.
+  - `lab08_b_d.py`: nama staf belum case insensitive seperti yang diminta soal;
+    format "x % progress" dan "bencoin" disamakan dengan soal.
+  - `lab05_b_d.py`: soal bonus dipisah ke `lab05_b_d_bonus.py`, karena
+    sebelumnya program utama langsung menjalankan bonus setelah kuis selesai.
+- **Perbaikan salah ketik** di contoh keluaran `lab/08/lab08_b_d.md`
+  ("direcruit", "Gaji Sementara", dan sisa teks kode asisten).
+
+## Cara berlatih
+
+```bash
+# 1. Baca soal, misalnya lab/03/lab03_b_d.md
+# 2. Tulis jawabanmu di latihan/lab03_b_d.py (tanpa membuka solusi)
+# 3. Uji
+python uji/penguji.py lab03_b_d
+
+# Uji semua latihan yang sudah ada
+python uji/penguji.py --semua
+
+# Atau dengan pytest
+pip install pytest
+pytest                      # menguji latihan/
+PENGUJI_SOLUSI=1 pytest     # menguji solusi upstream
+```
+
+Contoh pesan saat jawaban belum benar:
+
+```
+XX lab02_b_d: 0/3 kasus lulus (latihan/lab02_b_d.py)
+   kasus 1: baris 2:
+  diharapkan: 'Makna duniawi: B'
+  didapat   : 'Makna duniawi: 1'
+```
+
+## Soal yang punya penguji
+
+| Soal | Topik | Berkas latihan | Mode |
+| --- | --- | --- | --- |
+| [Lab 2 B/D](lab/02/lab02_b_d.md) | percabangan, perulangan | `latihan/lab02_b_d.py` | transkrip |
+| [Lab 3 B/D](lab/03/lab03_b_d.md) | string, Caesar cipher | `latihan/lab03_b_d.py` | transkrip |
+| [Lab 5 B/D](lab/05/lab05_b_d.md) | fungsi | `latihan/lab05_b_d.py` | transkrip |
+| [Lab 5 B/D bonus](lab/05/lab05_b_d.md) | fungsi | `latihan/lab05_b_d_bonus.py` | transkrip |
+| [Lab 6 B/D](lab/06/lab06_b_d.md) | set | `latihan/lab06_b_d.py` | himpunan |
+| [Lab 7 B/D](lab/07/lab07_b_d.md) | class, dictionary | `latihan/lab07_b_d.py` | keluaran |
+| [Lab 8 B/D](lab/08/lab08_b_d.md) | inheritance | `latihan/lab08_b_d.py` | keluaran |
+| [Lab 9 B/D soal 1](lab/09/lab09_b_d.md) | rekursi | `latihan/lab09_b_d_1.py` | keluaran |
+| [Lab 9 B/D soal 2](lab/09/lab09_b_d.md) | rekursi | `latihan/lab09_b_d_2.py` | keluaran |
+
+Soal lain (turtle, GUI, baca-tulis berkas, dan soal yang contohnya tidak
+lengkap) belum punya penguji. Menambah penguji cukup dengan membuat satu berkas
+JSON baru di `uji/kasus/`; lihat berkas yang sudah ada sebagai contoh.
+
+---
+
+# README asli (upstream)
+
+## [WIP] TarungLab: Dasar-Dasar Pemrograman 1
 
 Kumpulan materi, soal, dan solusi Lab dan Tugas Pemrograman mata kuliah
 Dasar-Dasar Pemrograman 1 (DDP 1) dari Tarung (Fasilkom UI 2017) untuk publik.

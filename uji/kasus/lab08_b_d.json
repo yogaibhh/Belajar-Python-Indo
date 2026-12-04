@@ -1,0 +1,17 @@
+{
+  "soal": "lab/08/lab08_b_d.md",
+  "solusi": ["lab/08/lab08_b_d.py"],
+  "mode": "keluaran",
+  "catatan": "Contoh output di soal asli memuat salah ketik (direcruit, Gaji Sementara, sisa teks 'NN - YE - AH'). Kasus ini mengikuti bagian Format Keluaran di soal.",
+  "kasus": [
+    {"input": ["REKRUT;Yudhistira Khairunnisa;PUBLIKASI", "REKRUT;Nabila Wisesa;PARTNERSHIP",
+               "REKRUT;Asel Ridwan;ACARA", "REKRUT;Ahmad Tegar;PUBLIKASI", "REKRUT;Asel Ridwan;PARTNERSHIP",
+               "KERJA;Yudhistira Khairunnisa;6", "KERJA;Nabila Wisesa;6", "KERJA;Nabila Wisesa;6",
+               "KERJA;Ahmad Tegar;4", "KERJA;Asel Ridwan;5", "KERJA;Nabila Wisesa;2", "KERJA;Ahmad Tegar;6",
+               "KERJA;Yudhistira Khairunnisa;8", "LOG;Yudhistira Khairunnisa", "LOG;Nabila Wisesa",
+               "LOG;Asel Ridwan", "LOG;Ahmad Tegar", "EXIT"],
+     "output": "Yudhistira Khairunnisa direkrut\nNabila Wisesa direkrut\nAsel Ridwan direkrut\nAhmad Tegar direkrut\nAsel Ridwan sudah direkrut sebelumnya\nYudhistira Khairunnisa bekerja selama 6 jam\nNabila Wisesa bekerja selama 6 jam\nNabila Wisesa bekerja selama 6 jam\nAhmad Tegar bekerja selama 4 jam\nAsel Ridwan bekerja selama 5 jam\nNabila Wisesa bekerja selama 2 jam\nAhmad Tegar bekerja selama 6 jam\nYudhistira Khairunnisa sudah mencapai 120 % progress\n>> Yudhistira Khairunnisa\nTelah bekerja selama: 6 jam\nProgress: 120 persen\nGaji sementara: 9000 bencoin\n>> Nabila Wisesa\nTelah bekerja selama: 14 jam\nProgress: 14 persen\nGaji sementara: 784000 bencoin\n>> Asel Ridwan\nTelah bekerja selama: 5 jam\nProgress: 20 persen\nGaji sementara: 40000 bencoin\n>> Ahmad Tegar\nTelah bekerja selama: 10 jam\nProgress: 200 persen\nGaji sementara: 15000 bencoin"},
+    {"input": ["REKRUT;Rina;ACARA", "REKRUT;rina;PUBLIKASI", "EXIT"],
+     "output": "Rina direkrut\nrina sudah direkrut sebelumnya"}
+  ]
+}

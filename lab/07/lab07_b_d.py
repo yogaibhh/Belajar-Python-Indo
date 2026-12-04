@@ -34,6 +34,10 @@ class BenJekDriver(object):
             return ("{} tidak ada di dalam sistem"
                     .format(self.name))
 
+        # Reset dulu, supaya perjalanan yang ditolak tidak ikut
+        # menambah pendapatan BenJek dengan tarif perjalanan sebelumnya.
+        self.fare = 0
+
         if self.service == 'NORMAL':
             self.fare = distance*1000*(80/100)
 
@@ -72,7 +76,7 @@ def register(driver_name, service_type):
     '''
     Mendaftarkan driver baru pada dict drivers.
     '''
-    service_type = service.upper()
+    service_type = service_type.upper()
     if driver_name in drivers.keys():
         return ("{} gagal mendaftar sebagai driver BenJek"
                 .format(driver_name))
@@ -80,7 +84,7 @@ def register(driver_name, service_type):
         return ("Tipe driver {} tidak tersedia"
                 .format(service_type))
     drivers[driver_name] = BenJekDriver(driver_name, service_type)
-    return ("{} berhasil mendaftar sebagai driver BenJek {}"
+    return ("{} berhasil mendaftar sebagai driver BenJek layanan {}"
             .format(driver_name, service_type))
 
 
@@ -106,7 +110,7 @@ print(("Selamat datang di program pengelola pangkalan data BenJek.\n"
        "Berikut adalah perintah yang bisa Anda jalankan:\n"
        "DAFTAR <nama_driver> <NORMAL/SPORT>\n"
        "MULAI PERJALANAN <nama_driver> <jarak_ditempuh_km>\n"
-       "CEK PENDAPATAN <nama_driver>"
+       "CEK PENDAPATAN <nama_driver>\n"
        "AKHIR BULAN\n"
        "Masukkan perintah yang ingin Anda jalankan:"))
 
@@ -121,11 +125,17 @@ while True:
 
         if coms[0].upper() + ' ' + coms[1].upper() == "MULAI PERJALANAN":
             name = coms[2]
+            if name not in drivers:
+                print("{} tidak ada di dalam sistem".format(name))
+                continue
             print(drivers[name].go(float(coms[3])))
             BenJek_income += drivers[name].fare / 4
 
         if coms[0].upper() + ' ' + coms[1].upper() == "CEK PENDAPATAN":
             name = coms[2]
+            if name not in drivers:
+                print("{} tidak ada di dalam sistem".format(name))
+                continue
             print(drivers[name].check())
 
         if coms[0].upper() + ' ' + coms[1].upper() == "AKHIR BULAN":

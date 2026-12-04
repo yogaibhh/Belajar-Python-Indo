@@ -1,0 +1,18 @@
+{
+  "soal": "lab/05/lab05_b_d.md",
+  "solusi": [
+    "lab/05/lab05_b_d.py"
+  ],
+  "mode": "transkrip",
+  "kasus": [
+    {
+      "input": [
+        "2017",
+        "1999",
+        "142",
+        "285"
+      ],
+      "output": "Selamat datang di Mini Kuis DDP-1: Sistem Bilangan!\nSoal 1: Berapakah angka desimal dari bilangan biner 11111100001?\nJawab: 2017\nSoal 2: Berapakah angka desimal dari bilangan biner 11111001111?\nJawab: 1999\nSoal 3: Berapakah angka desimal dari bilangan biner 10001100?\nJawab: 142\nSoal 4: Berapakah angka desimal dari bilangan biner 100011101?\nJawab: 285\nSkor akhir: 75"
+    }
+  ]
+}

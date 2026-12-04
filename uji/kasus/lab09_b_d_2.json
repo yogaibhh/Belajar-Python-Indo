@@ -1,0 +1,11 @@
+{
+  "soal": "lab/09/lab09_b_d.md",
+  "solusi": ["lab/09/lab09_b_d_s2.py"],
+  "mode": "keluaran",
+  "catatan": "Soal Tutorial 2 (Angka Cantik). Prompt >>> tidak ikut dibandingkan.",
+  "kasus": [
+    {"input": ["123", "12345"], "output": "6\n6"},
+    {"input": ["7"], "output": "7"},
+    {"input": ["99999"], "output": "9"}
+  ]
+}

@@ -1,0 +1,24 @@
+name: Uji
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - name: Solusi upstream lolos semua kasus uji
+        run: pytest -q
+        env:
+          PENGUJI_SOLUSI: "1"
+      - name: Latihan yang sudah dikerjakan
+        run: pytest -q -rs
