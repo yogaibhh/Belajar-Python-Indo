@@ -1,0 +1,29 @@
+{
+  "judul": "Amoeba",
+  "topik": "rekursi",
+  "soal": "lab/10/lab10_a.md",
+  "solusi": [],
+  "mode": "keluaran",
+  "catatan": "Soal Amoeba (wajib rekursif, ini tidak dicek penguji).",
+  "kasus": [
+    {
+      "input": [
+        "3",
+        "5"
+      ],
+      "output": ">> 32\n>> 512"
+    },
+    {
+      "input": [
+        "1"
+      ],
+      "output": ">> 2"
+    },
+    {
+      "input": [
+        "2"
+      ],
+      "output": ">> 8"
+    }
+  ]
+}

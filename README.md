@@ -17,12 +17,18 @@ berlisensi [MIT](LICENSE). README asli ada di bagian bawah halaman ini.
   contoh soal, lalu keluarannya dibandingkan baris per baris. Ada tiga mode:
   `transkrip` (sama persis dengan tampilan terminal di soal), `keluaran`
   (prompt dan pesan pembuka diabaikan), dan `himpunan` (urutan isi set bebas).
-- **Kasus uji untuk 9 soal** di `uji/kasus/`. Sebagian diambil dari contoh di
+- **Kasus uji untuk 15 soal** di `uji/kasus/`. Sebagian diambil dari contoh di
   soal, sebagian ditulis dari spesifikasi karena soalnya tidak memberi contoh.
+  Enam soal (lab 2A, 3A, 3C, 10A) tidak punya solusi di upstream; kasusnya
+  sudah dicek dengan solusi pembanding yang sengaja tidak disertakan, supaya
+  tetap jadi latihan murni.
+- **Perintah latihan**: `--daftar` (lihat soal), `--mulai` (buat berkas latihan
+  dari templat), `--berkas` (uji berkas mana saja), dan `--progres` (tabel
+  progres semua soal, bisa disimpan ke `PROGRES.md`).
 - **Folder `latihan/`** untuk jawabanmu sendiri, terpisah dari solusi upstream.
 - **CI GitHub Actions** (`.github/workflows/uji.yml`) yang memastikan semua
-  solusi upstream lolos kasus uji di Python 3.10, 3.12, dan 3.13, lalu menguji
-  latihan yang sudah dikerjakan.
+  solusi upstream lolos kasus uji di Python 3.10, 3.12, dan 3.13, menguji
+  latihan yang sudah dikerjakan, dan menampilkan tabel progres di ringkasan run.
 - **Perbaikan solusi upstream** yang ternyata tidak sesuai soal saat diuji:
   - `lab07_b_d.py`: program berhenti dengan `KeyError` kalau nama driver belum
     terdaftar (soal minta pesan "tidak ada di dalam sistem"); pendapatan BenJek
@@ -39,13 +45,20 @@ berlisensi [MIT](LICENSE). README asli ada di bagian bawah halaman ini.
 ## Cara berlatih
 
 ```bash
-# 1. Baca soal, misalnya lab/03/lab03_b_d.md
-# 2. Tulis jawabanmu di latihan/lab03_b_d.py (tanpa membuka solusi)
-# 3. Uji
+# 1. Lihat soal yang sudah punya penguji
+python uji/penguji.py --daftar
+
+# 2. Buat berkas latihan, lalu baca soalnya (misalnya lab/03/lab03_b_d.md)
+python uji/penguji.py --mulai lab03_b_d
+
+# 3. Kerjakan di latihan/lab03_b_d.py tanpa membuka solusi, lalu uji
 python uji/penguji.py lab03_b_d
 
-# Uji semua latihan yang sudah ada
-python uji/penguji.py --semua
+# Uji berkas lain untuk soal yang sama
+python uji/penguji.py lab03_b_d --berkas coba.py
+
+# Lihat progres semua soal, dan simpan ke PROGRES.md untuk di-commit
+python uji/penguji.py --progres --simpan
 
 # Atau dengan pytest
 pip install pytest
@@ -64,20 +77,27 @@ XX lab02_b_d: 0/3 kasus lulus (latihan/lab02_b_d.py)
 
 ## Soal yang punya penguji
 
-| Soal | Topik | Berkas latihan | Mode |
-| --- | --- | --- | --- |
-| [Lab 2 B/D](lab/02/lab02_b_d.md) | percabangan, perulangan | `latihan/lab02_b_d.py` | transkrip |
-| [Lab 3 B/D](lab/03/lab03_b_d.md) | string, Caesar cipher | `latihan/lab03_b_d.py` | transkrip |
-| [Lab 5 B/D](lab/05/lab05_b_d.md) | fungsi | `latihan/lab05_b_d.py` | transkrip |
-| [Lab 5 B/D bonus](lab/05/lab05_b_d.md) | fungsi | `latihan/lab05_b_d_bonus.py` | transkrip |
-| [Lab 6 B/D](lab/06/lab06_b_d.md) | set | `latihan/lab06_b_d.py` | himpunan |
-| [Lab 7 B/D](lab/07/lab07_b_d.md) | class, dictionary | `latihan/lab07_b_d.py` | keluaran |
-| [Lab 8 B/D](lab/08/lab08_b_d.md) | inheritance | `latihan/lab08_b_d.py` | keluaran |
-| [Lab 9 B/D soal 1](lab/09/lab09_b_d.md) | rekursi | `latihan/lab09_b_d_1.py` | keluaran |
-| [Lab 9 B/D soal 2](lab/09/lab09_b_d.md) | rekursi | `latihan/lab09_b_d_2.py` | keluaran |
+| Soal | Topik | Nama di penguji | Mode | Solusi upstream |
+| --- | --- | --- | --- | --- |
+| [Lab 2 A](lab/02/lab02_a.md) | operator, pembagian bulat | `lab02_a` | keluaran | belum ada |
+| [Lab 2 A bonus](lab/02/lab02_a.md) | percabangan | `lab02_a_bonus` | keluaran | belum ada |
+| [Lab 2 B/D](lab/02/lab02_b_d.md) | percabangan, perulangan | `lab02_b_d` | transkrip | ada |
+| [Lab 3 A](lab/03/lab03_a.md) | percabangan, bilangan prima | `lab03_a` | transkrip | belum ada |
+| [Lab 3 B/D](lab/03/lab03_b_d.md) | string, Caesar cipher | `lab03_b_d` | transkrip | ada |
+| [Lab 3 C](lab/03/lab03_c.md) | sistem bilangan, string | `lab03_c` | keluaran | belum ada |
+| [Lab 5 B/D](lab/05/lab05_b_d.md) | fungsi | `lab05_b_d` | transkrip | ada |
+| [Lab 5 B/D bonus](lab/05/lab05_b_d.md) | fungsi, list | `lab05_b_d_bonus` | transkrip | ada |
+| [Lab 6 B/D](lab/06/lab06_b_d.md) | set | `lab06_b_d` | himpunan | ada |
+| [Lab 7 B/D](lab/07/lab07_b_d.md) | class, dictionary | `lab07_b_d` | keluaran | ada |
+| [Lab 8 B/D](lab/08/lab08_b_d.md) | inheritance | `lab08_b_d` | keluaran | ada |
+| [Lab 9 B/D soal 1](lab/09/lab09_b_d.md) | rekursi | `lab09_b_d_1` | keluaran | ada |
+| [Lab 9 B/D soal 2](lab/09/lab09_b_d.md) | rekursi | `lab09_b_d_2` | keluaran | ada |
+| [Lab 10 A Palindrom](lab/10/lab10_a.md) | rekursi | `lab10_a_1` | keluaran | belum ada |
+| [Lab 10 A Amoeba](lab/10/lab10_a.md) | rekursi | `lab10_a_2` | keluaran | belum ada |
 
-Soal lain (turtle, GUI, baca-tulis berkas, dan soal yang contohnya tidak
-lengkap) belum punya penguji. Menambah penguji cukup dengan membuat satu berkas
+Untuk soal rekursi, penguji hanya mengecek keluaran, bukan apakah kamu benar-benar
+memakai rekursi. Soal lain (turtle, GUI, baca-tulis berkas, dan soal yang
+contohnya tidak lengkap) belum punya penguji. Menambah penguji cukup dengan membuat satu berkas
 JSON baru di `uji/kasus/`; lihat berkas yang sudah ada sebagai contoh.
 
 ---

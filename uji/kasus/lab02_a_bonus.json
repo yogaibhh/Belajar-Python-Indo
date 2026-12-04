@@ -1,0 +1,28 @@
+{
+  "judul": "Hadiah Fatih",
+  "topik": "percabangan",
+  "soal": "lab/02/lab02_a.md",
+  "solusi": [],
+  "mode": "keluaran",
+  "catatan": "Soal HADIAH FATIH (lanjutan TIMEZONE). Upstream tidak punya solusi.",
+  "kasus": [
+    {
+      "input": [
+        "3",
+        "5",
+        "4",
+        "3"
+      ],
+      "output": "Fatih berhasil mengumpulkan sebanyak 10 Golden Coin, 8 Silver Coin dan 3 Bronze Coin.\nAnda tidak dapat menukarkan Golden Coin anda.\nAnda dapat menukarkan Silver Coin anda.\nAnda dapat menukarkan Bronze Coin anda."
+    },
+    {
+      "input": [
+        "1",
+        "3",
+        "9",
+        "5"
+      ],
+      "output": "Fatih berhasil mengumpulkan sebanyak 15 Golden Coin, 2 Silver Coin dan 0 Bronze Coin.\nAnda dapat menukarkan Golden Coin anda.\nAnda dapat menukarkan Silver Coin anda.\nAnda tidak memiliki Bronze Coin."
+    }
+  ]
+}

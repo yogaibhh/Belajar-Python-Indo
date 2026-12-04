@@ -1,4 +1,6 @@
 {
+  "judul": "Classic Cryptography",
+  "topik": "string, Caesar cipher",
   "soal": "lab/03/lab03_b_d.md",
   "solusi": [
     "lab/03/lab03_b_d.py"

@@ -1,4 +1,6 @@
 {
+  "judul": "Ujian Sebentar Lagi (bonus)",
+  "topik": "fungsi, list",
   "soal": "lab/05/lab05_b_d.md",
   "solusi": [
     "lab/05/lab05_b_d_bonus.py"

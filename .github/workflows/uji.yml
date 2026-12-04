@@ -22,3 +22,6 @@ jobs:
           PENGUJI_SOLUSI: "1"
       - name: Latihan yang sudah dikerjakan
         run: pytest -q -rs
+      - name: Ringkasan progres
+        if: matrix.python-version == '3.13'
+        run: python uji/penguji.py --progres >> "$GITHUB_STEP_SUMMARY"

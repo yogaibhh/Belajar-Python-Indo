@@ -1,10 +1,29 @@
 {
+  "judul": "Penebusan Dosa Benny",
+  "topik": "percabangan, perulangan",
   "soal": "lab/02/lab02_b_d.md",
-  "solusi": ["lab/02/lab02_b_d.py"],
+  "solusi": [
+    "lab/02/lab02_b_d.py"
+  ],
   "mode": "transkrip",
   "kasus": [
-    {"input": ["1"], "output": "Masukkan kalimat surgawi: 1\nMakna duniawi: B"},
-    {"input": ["15"], "output": "Masukkan kalimat surgawi: 15\nMakna duniawi: BBBB"},
-    {"input": ["2730"], "output": "Masukkan kalimat surgawi: 2730\nMakna duniawi: BPBPBPBPBPBP"}
+    {
+      "input": [
+        "1"
+      ],
+      "output": "Masukkan kalimat surgawi: 1\nMakna duniawi: B"
+    },
+    {
+      "input": [
+        "15"
+      ],
+      "output": "Masukkan kalimat surgawi: 15\nMakna duniawi: BBBB"
+    },
+    {
+      "input": [
+        "2730"
+      ],
+      "output": "Masukkan kalimat surgawi: 2730\nMakna duniawi: BPBPBPBPBPBP"
+    }
   ]
 }

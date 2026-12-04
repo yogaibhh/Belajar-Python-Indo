@@ -5,9 +5,14 @@ berkas kasus di ``uji/kasus/``, lalu keluarannya dibandingkan dengan contoh
 di soal.
 
 Pemakaian:
-    python uji/penguji.py lab03_b_d            # uji latihan/lab03_b_d.py
-    python uji/penguji.py lab03_b_d --solusi   # uji solusi upstream
-    python uji/penguji.py --semua              # uji semua latihan yang ada
+    python uji/penguji.py --daftar                 # daftar soal yang bisa diuji
+    python uji/penguji.py --mulai lab03_b_d        # buat berkas latihan baru
+    python uji/penguji.py lab03_b_d                # uji latihan/lab03_b_d.py
+    python uji/penguji.py lab03_b_d --berkas x.py  # uji berkas lain
+    python uji/penguji.py --semua                  # uji semua latihan yang ada
+    python uji/penguji.py --progres                # tabel progres semua soal
+    python uji/penguji.py --progres --simpan       # tulis tabel ke PROGRES.md
+    python uji/penguji.py --solusi --semua         # uji solusi upstream
 """
 from __future__ import annotations
 
@@ -152,10 +157,64 @@ def uji_program(soal: str, program: Path) -> list[tuple[int, Hasil]]:
     return hasil
 
 
+TEMPLAT_LATIHAN = '''"""
+Latihan: {judul} ({topik})
+Soal   : {soal}
+Uji    : python uji/penguji.py {nama}
+
+Kerjakan sendiri dulu, tanpa membuka solusi dan tanpa asisten AI.
+"""
+
+'''
+
+
+def mulai(soal: str) -> int:
+    data = muat_kasus(soal)
+    tujuan = FOLDER_LATIHAN / f"{soal}.py"
+    if tujuan.exists():
+        print(f"{tujuan.relative_to(AKAR)} sudah ada, tidak ditimpa.")
+        return 1
+    tujuan.write_text(TEMPLAT_LATIHAN.format(nama=soal, **data), encoding="utf-8")
+    print(f"Dibuat {tujuan.relative_to(AKAR)}. Baca soalnya di {data['soal']}.")
+    return 0
+
+
+def status_soal(soal: str) -> tuple[str, int, int]:
+    """Mengembalikan (status, lulus, total) untuk latihan sebuah soal."""
+    total = len(muat_kasus(soal)["kasus"])
+    program = FOLDER_LATIHAN / f"{soal}.py"
+    if not program.exists():
+        return "belum", 0, total
+    lulus = sum(h.lulus for _, h in uji_program(soal, program))
+    return ("lulus" if lulus == total else "gagal"), lulus, total
+
+
+def tabel_progres() -> str:
+    ikon = {"lulus": "✅ lulus", "gagal": "❌ gagal", "belum": "⬜ belum"}
+    baris = ["| Soal | Judul | Topik | Status | Kasus |", "| --- | --- | --- | --- | --- |"]
+    jumlah = {"lulus": 0, "gagal": 0, "belum": 0}
+    for soal in daftar_soal():
+        data = muat_kasus(soal)
+        status, lulus, total = status_soal(soal)
+        jumlah[status] += 1
+        baris.append(f"| `{soal}` | [{data['judul']}]({data['soal']}) | {data['topik']} "
+                     f"| {ikon[status]} | {lulus}/{total} |")
+    n = sum(jumlah.values())
+    ringkas = f"**{jumlah['lulus']} dari {n} soal lulus**, {jumlah['gagal']} gagal, {jumlah['belum']} belum dikerjakan."
+    return "\n".join(["# Progres latihan", "", ringkas, "", *baris, ""])
+
+
 def program_untuk(soal: str, solusi: bool) -> list[Path]:
     if solusi:
         return [AKAR / p for p in muat_kasus(soal)["solusi"]]
     return [FOLDER_LATIHAN / f"{soal}.py"]
+
+
+def _nama(program: Path) -> str:
+    try:
+        return str(program.relative_to(AKAR))
+    except ValueError:
+        return str(program)
 
 
 def main() -> int:
@@ -164,19 +223,49 @@ def main() -> int:
     parser.add_argument("soal", nargs="*", help="nama soal, misal lab03_b_d")
     parser.add_argument("--semua", action="store_true", help="uji semua soal")
     parser.add_argument("--solusi", action="store_true", help="uji solusi upstream")
+    parser.add_argument("--berkas", type=Path, help="uji berkas ini, bukan latihan/<soal>.py")
+    parser.add_argument("--mulai", metavar="SOAL", help="buat latihan/<SOAL>.py dari templat")
+    parser.add_argument("--daftar", action="store_true", help="tampilkan daftar soal")
+    parser.add_argument("--progres", action="store_true", help="tampilkan tabel progres")
+    parser.add_argument("--simpan", action="store_true", help="dengan --progres: tulis ke PROGRES.md")
     args = parser.parse_args()
 
-    soal_list = daftar_soal() if args.semua or not args.soal else args.soal
+    tersedia = daftar_soal()
+    for soal in args.soal + ([args.mulai] if args.mulai else []):
+        if soal not in tersedia:
+            print(f"Soal '{soal}' tidak ada. Lihat daftarnya: python uji/penguji.py --daftar")
+            return 2
+
+    if args.daftar:
+        for soal in tersedia:
+            data = muat_kasus(soal)
+            print(f"{soal:<17} {data['judul']} ({data['topik']}) - {data['soal']}")
+        return 0
+    if args.mulai:
+        return mulai(args.mulai)
+    if args.progres:
+        tabel = tabel_progres()
+        if args.simpan:
+            (AKAR / "PROGRES.md").write_text(tabel, encoding="utf-8")
+            print("Progres disimpan ke PROGRES.md")
+        print(tabel)
+        return 0
+    if args.berkas and len(args.soal) != 1:
+        print("--berkas butuh tepat satu nama soal.")
+        return 2
+
+    soal_list = tersedia if args.semua or not args.soal else args.soal
     gagal = 0
     for soal in soal_list:
-        for program in program_untuk(soal, args.solusi):
+        programs = [args.berkas.resolve()] if args.berkas else program_untuk(soal, args.solusi)
+        for program in programs:
             if not program.exists():
-                print(f"-  {soal}: belum dikerjakan ({program.relative_to(AKAR)})")
+                print(f"-  {soal}: belum dikerjakan ({_nama(program)})")
                 continue
             hasil = uji_program(soal, program)
             lulus = sum(h.lulus for _, h in hasil)
             tanda = "OK" if lulus == len(hasil) else "XX"
-            print(f"{tanda} {soal}: {lulus}/{len(hasil)} kasus lulus ({program.relative_to(AKAR)})")
+            print(f"{tanda} {soal}: {lulus}/{len(hasil)} kasus lulus ({_nama(program)})")
             for i, h in hasil:
                 if not h.lulus:
                     gagal += 1

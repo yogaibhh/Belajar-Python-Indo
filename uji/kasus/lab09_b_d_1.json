@@ -1,11 +1,26 @@
 {
+  "judul": "Kompresi Benny",
+  "topik": "rekursi",
   "soal": "lab/09/lab09_b_d.md",
-  "solusi": ["lab/09/lab09_b_d_s1.py"],
+  "solusi": [
+    "lab/09/lab09_b_d_s1.py"
+  ],
   "mode": "keluaran",
   "catatan": "Soal Tutorial 1 (Kompresi Benny). Prompt >>> tidak ikut dibandingkan.",
   "kasus": [
-    {"input": ["aaaaa", "aabbbbaaacddeae", "abcde"],
-     "output": "Hasil kompresinya adalah a\nHasil kompresinya adalah abacdeae\nHasil kompresinya adalah abcde"},
-    {"input": ["x"], "output": "Hasil kompresinya adalah x"}
+    {
+      "input": [
+        "aaaaa",
+        "aabbbbaaacddeae",
+        "abcde"
+      ],
+      "output": "Hasil kompresinya adalah a\nHasil kompresinya adalah abacdeae\nHasil kompresinya adalah abcde"
+    },
+    {
+      "input": [
+        "x"
+      ],
+      "output": "Hasil kompresinya adalah x"
+    }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "judul": "Palindrom",
+  "topik": "rekursi",
+  "soal": "lab/10/lab10_a.md",
+  "solusi": [],
+  "mode": "keluaran",
+  "catatan": "Soal Palindrom (wajib rekursif, ini tidak dicek penguji). Di soal, string kosong ditulis ''; di sini dimasukkan sebagai baris kosong.",
+  "kasus": [
+    {
+      "input": [
+        "abc",
+        "kasurrusak",
+        "",
+        "a",
+        "kasurRUSAK"
+      ],
+      "output": ">> Kata 'abc' bukan palindrom\n>> Kata 'kasurrusak' adalah palindrom\n>> String kosong adalah palindrom\n>> Huruf 'a' adalah palindrom\n>> Kata 'kasurRUSAK' adalah palindrom"
+    }
+  ]
+}

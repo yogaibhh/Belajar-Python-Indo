@@ -1,0 +1,55 @@
+{
+  "judul": "Prime Generation",
+  "topik": "percabangan, bilangan prima",
+  "soal": "lab/03/lab03_a.md",
+  "solusi": [],
+  "mode": "transkrip",
+  "catatan": "Soal PRIME GENERATION. Upstream tidak punya solusi. Tiga kasus pertama dari soal, sisanya tambahan.",
+  "kasus": [
+    {
+      "input": [
+        "PLUS",
+        "6",
+        "4"
+      ],
+      "output": "Masukkan operasi : PLUS\nMasukkan nilai N : 6\nMasukkan nilai M : 4\n10"
+    },
+    {
+      "input": [
+        "MINUS",
+        "6",
+        "10"
+      ],
+      "output": "Masukkan operasi : MINUS\nMasukkan nilai N : 6\nMasukkan nilai M : 10\nError!"
+    },
+    {
+      "input": [
+        "CHECKPRIME",
+        "6"
+      ],
+      "output": "Masukkan operasi : CHECKPRIME\nMasukkan nilai N : 6\nAngka 6 bukan merupakan bilangan prima"
+    },
+    {
+      "input": [
+        "MINUS",
+        "10",
+        "4"
+      ],
+      "output": "Masukkan operasi : MINUS\nMasukkan nilai N : 10\nMasukkan nilai M : 4\n6"
+    },
+    {
+      "input": [
+        "CHECKPRIME",
+        "97"
+      ],
+      "output": "Masukkan operasi : CHECKPRIME\nMasukkan nilai N : 97\nAngka 97 merupakan bilangan prima"
+    },
+    {
+      "input": [
+        "CHECKPRIME",
+        "1"
+      ],
+      "output": "Masukkan operasi : CHECKPRIME\nMasukkan nilai N : 1\nAngka 1 bukan merupakan bilangan prima"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "judul": "EZ Number Converter",
+  "topik": "sistem bilangan, string",
+  "soal": "lab/03/lab03_c.md",
+  "solusi": [],
+  "mode": "keluaran",
+  "catatan": "Soal EZ Number Converter. Upstream tidak punya solusi. Pesan pembuka dan prompt >>> tidak ikut dibandingkan.",
+  "kasus": [
+    {
+      "input": [
+        "binary 1101.1",
+        "octal 4437.1234",
+        "hexal FFFF.FFFF",
+        "keluar"
+      ],
+      "output": "13.5\n2335.1630859375\n65535.99998474121\n================\nProgram Berhenti"
+    },
+    {
+      "input": [
+        "octal 7.4",
+        "keluar"
+      ],
+      "output": "7.5\n================\nProgram Berhenti"
+    }
+  ]
+}
